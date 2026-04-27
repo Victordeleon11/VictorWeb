@@ -20,6 +20,24 @@ const WM = {
     this.setDock(id, true);
     document.getElementById('desktop-hint')?.classList.add('hidden');
     if (id === 'terminal') termInit();
+    this.restorePosition(id, win);
+  },
+
+  savePosition(id, win) {
+    if (isMobile()) return;
+    sessionStorage.setItem(`win-pos-${id}`, JSON.stringify({
+      left: win.style.left,
+      top:  win.style.top,
+    }));
+  },
+
+  restorePosition(id, win) {
+    if (isMobile()) return;
+    const saved = sessionStorage.getItem(`win-pos-${id}`);
+    if (!saved) return;
+    const { left, top } = JSON.parse(saved);
+    if (left) win.style.left = left;
+    if (top)  win.style.top  = top;
   },
 
   hide(id) {
@@ -93,7 +111,10 @@ function enableDrag(win) {
     win.style.top  = y + 'px';
   });
 
-  document.addEventListener('mouseup', () => { active = false; });
+  document.addEventListener('mouseup', () => {
+    if (active) WM.savePosition(win.id.replace('win-', ''), win);
+    active = false;
+  });
 }
 
 /* ── Position windows on load ── */
@@ -158,6 +179,7 @@ function termInit() {
       { t:'default', s:'  ls projects/    list projects' },
       { t:'default', s:'  contact         contact info' },
       { t:'default', s:'  neofetch        system info' },
+      { t:'default', s:'  open <url>      open a URL' },
       { t:'default', s:'  clear           clear screen' },
       { t:'default', s:'' },
       { t:'dim',     s:'  ↑↓ history   tab autocomplete' },
@@ -221,6 +243,12 @@ function termInit() {
         { t:'default', s:'' },
       ];
       return [{ t:'error', s:`  ls: ${args[0]}: no such directory` }];
+    },
+    open: (args) => {
+      if (!args[0]) return [{ t:'error', s:'  usage: open <url>' }];
+      const url = args[0].startsWith('http') ? args[0] : 'https://' + args[0];
+      window.open(url, '_blank', 'noopener');
+      return [{ t:'dim', s:`  opening ${url}...` }];
     },
     clear: () => {
       timers.forEach(clearTimeout);
@@ -303,7 +331,7 @@ function termInit() {
     } else if (e.key === 'Tab') {
       e.preventDefault();
       const v = input.value;
-      const opts = [...Object.keys(CMDS), 'ls projects/', 'ls ~'];
+      const opts = [...Object.keys(CMDS), 'ls projects/', 'ls ~', 'open dislogosgt.com', 'open github.com/Victordeleon11'];
       const match = opts.find(o => o !== v && o.startsWith(v));
       if (match) { input.value = match; moveCursor(match); }
     }

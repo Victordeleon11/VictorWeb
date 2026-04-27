@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Victor de León — full-stack developer. Guatemala." />
+    <title>victor@dev: ~</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="terminal" id="terminal">
+
+      <!-- window chrome -->
+      <header class="chrome" aria-hidden="true">
+        <div class="dots">
+          <span class="dot dot--red"></span>
+          <span class="dot dot--yellow"></span>
+          <span class="dot dot--green"></span>
+        </div>
+        <div class="title" id="title">victor@dev: ~</div>
+        <div class="chrome-spacer"></div>
+      </header>
+
+      <!-- tab bar -->
+      <nav class="tabs" id="tabs" aria-label="Navigation">
+        <button class="tab tab--active" data-tab="home">home</button>
+        <button class="tab" data-tab="about">about</button>
+        <button class="tab" data-tab="projects">projects</button>
+        <button class="tab" data-tab="contact">contact</button>
+      </nav>
+
+      <!-- output -->
+      <section class="output" id="output" role="log" aria-live="polite" aria-label="Terminal output"></section>
+
+      <!-- input -->
+      <div class="input-line" id="input-line">
+        <span class="prompt" id="prompt">victor@dev:~$</span>
+        <span class="input-wrap">
+          <input
+            type="text"
+            id="cmd-input"
+            class="cmd-input"
+            spellcheck="false"
+            autocapitalize="off"
+            autocorrect="off"
+            autocomplete="off"
+            aria-label="Terminal command input"
+          />
+          <span class="cursor" id="cursor">█</span>
+        </span>
+      </div>
+
+    </main>
+
+    <script src="main.js" defer></script>
+  </body>
+</html>

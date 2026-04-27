@@ -253,9 +253,30 @@ body::after {
 }
 .ext-link:hover { color: #8af0ff; }
 
-.badge-live { color: var(--success); font-weight: 700; }
-.badge-wip  { color: var(--warn);    font-weight: 700; }
-.badge-dim  { color: var(--dim); }
+.badge-live { color: var(--success); font-weight: 700; margin-left: 0.6rem; }
+.badge-wip  { color: var(--warn);    font-weight: 700; margin-left: 0.6rem; }
+.badge-dim  { color: var(--dim);                       margin-left: 0.6rem; }
+
+/* project cards */
+.project-card {
+  border-left: 2px solid var(--border-mid);
+  padding-left: 1rem;
+  margin-left: calc(var(--pad-x) * 0.1);
+}
+
+.project-card--start {
+  border-left-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+  margin-top: 1rem;
+  padding-top: 0.1rem;
+}
+
+.project-card--end {
+  border-left-color: transparent;
+  min-height: 0.5rem;
+  padding: 0;
+}
 
 /* input line */
 .input-line {
@@ -293,6 +314,11 @@ body::after {
   caret-color: transparent;
   padding: 0;
   width: 100%;
+}
+
+.cmd-input::placeholder {
+  color: var(--dim);
+  opacity: 0.6;
 }
 
 .cursor {

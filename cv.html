@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Victor de León — CV</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: #1a1a1a;
+    line-height: 1.5;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 40px;
+    background: #fff;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .header .contact {
+    font-size: 10.5px;
+    color: #333;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
+  .header .contact a {
+    color: #1a1a1a;
+    text-decoration: none;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #1a1a1a;
+    padding-bottom: 3px;
+    margin-bottom: 10px;
+  }
+
+  /* ── SUMMARY ── */
+  .summary p {
+    font-size: 11px;
+    color: #222;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    row-gap: 4px;
+  }
+
+  .skill-label {
+    font-weight: 700;
+    font-size: 10.5px;
+    padding-right: 8px;
+  }
+
+  .skill-value {
+    font-size: 10.5px;
+    color: #333;
+  }
+
+  /* ── EXPERIENCE / PROJECTS ── */
+  .entry {
+    margin-bottom: 12px;
+  }
+
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+
+  .entry-title {
+    font-weight: 700;
+    font-size: 11.5px;
+  }
+
+  .entry-dates {
+    font-size: 10px;
+    color: #555;
+    white-space: nowrap;
+  }
+
+  .entry-subtitle {
+    font-size: 10.5px;
+    color: #444;
+    margin-bottom: 4px;
+    font-style: italic;
+  }
+
+  .entry ul {
+    padding-left: 14px;
+    margin-top: 3px;
+  }
+
+  .entry li {
+    font-size: 10.5px;
+    color: #333;
+    margin-bottom: 2px;
+  }
+
+  .entry .stack {
+    font-size: 10px;
+    color: #555;
+    margin-top: 2px;
+  }
+
+  .entry .stack strong {
+    font-weight: 700;
+    color: #333;
+  }
+
+  /* ── EDUCATION / CERTS ── */
+  .edu-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+
+  .edu-left .edu-title { font-weight: 700; font-size: 11px; }
+  .edu-left .edu-sub { font-size: 10.5px; color: #555; }
+  .edu-right { font-size: 10px; color: #555; white-space: nowrap; }
+
+  .cert-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+
+  .cert-list span {
+    font-size: 10.5px;
+    color: #333;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { padding: 20px 30px; }
+    @page { margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ HEADER ══════════════════ -->
+<div class="header">
+  <h1>Victor de León</h1>
+  <div class="contact">
+    <span>+502 4635-3800</span>
+    <span><a href="mailto:deleonvictorjose06@gmail.com">deleonvictorjose06@gmail.com</a></span>
+    <span>Guatemala, GT</span>
+    <span><a href="https://www.linkedin.com/in/victordeleon16/" target="_blank">linkedin.com/in/victordeleon16/</a></span>
+    <span><a href="https://github.com/Victordeleon11" target="_blank">github.com/Victordeleon11</a></span>
+    <span><a href="https://victordeleon11.github.io/VictorWeb/" target="_blank">victordeleon11.github.io/VictorWeb</a></span>
+  </div>
+</div>
+
+<!-- ══════════════════ SUMMARY ══════════════════ -->
+<div class="section summary">
+  <div class="section-title">Perfil Profesional</div>
+  <p>
+    Desarrollador Web con más de 3 años de experiencia diseñando y construyendo aplicaciones full-stack.
+    Especializado en frontend moderno (HTML5, CSS3, JavaScript, React/Next.js) y backend con Python/FastAPI.
+    Experiencia comprobable en diseño de APIs REST, autenticación JWT, integración con bases de datos y
+    despliegue de aplicaciones en producción. Actualmente cursando 7mo semestre de Ingeniería en Sistemas
+    en Universidad Mariano Gálvez de Guatemala.
+  </p>
+</div>
+
+<!-- ══════════════════ SKILLS ══════════════════ -->
+<div class="section">
+  <div class="section-title">Stack Técnico</div>
+  <div class="skills-grid">
+    <span class="skill-label">Lenguajes</span>
+    <span class="skill-value">HTML5, CSS3, JavaScript (ES6+), Python, TypeScript</span>
+
+    <span class="skill-label">Frontend</span>
+    <span class="skill-value">React, Next.js, Tailwind CSS, shadcn/ui, CSS Animations</span>
+
+    <span class="skill-label">Backend</span>
+    <span class="skill-value">FastAPI, SQLAlchemy, REST APIs, JWT Authentication, Rate Limiting</span>
+
+    <span class="skill-label">Bases de Datos</span>
+    <span class="skill-value">SQLite, Supabase (PostgreSQL)</span>
+
+    <span class="skill-label">Herramientas</span>
+    <span class="skill-value">Git, GitHub, Railway, n8n, LazyVim, Email Integration, PDF Generation</span>
+
+    <span class="skill-label">Marketing</span>
+    <span class="skill-value">Community Management, Inbound Marketing, Meta Ads</span>
+  </div>
+</div>
+
+<!-- ══════════════════ EXPERIENCE ══════════════════ -->
+<div class="section">
+  <div class="section-title">Experiencia Laboral</div>
+
+  <!-- BSCI -->
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">BSCI — Proyecto Draco (Banco G&T Continental)</span>
+      <span class="entry-dates">Enero 2025 – Presente</span>
+    </div>
+    <div class="entry-subtitle">Desarrollador — Reportaría y Sistemas Internos</div>
+    <ul>
+      <li>Desarrollo y mantenimiento del sistema de reportaría Draco utilizado por el área de operaciones bancarias</li>
+      <li>Construcción de interfaces y módulos de visualización de datos para equipos internos</li>
+      <li>Colaboración con equipos multidisciplinarios para la entrega de requerimientos técnicos</li>
+    </ul>
+  </div>
+
+  <!-- DISLOGOS -->
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">Dislogos — Impresión Litográfica y Digital</span>
+      <span class="entry-dates">Diciembre 2022 – Junio 2024</span>
+    </div>
+    <div class="entry-subtitle">Desarrollador Web · Atención al Cliente · Soporte Técnico</div>
+    <ul>
+      <li>Diseñé y desarrollé la plataforma web completa de la empresa: catálogo de productos, sistema de cotización en línea, panel administrativo y portal de clientes</li>
+      <li>Implementé API REST con FastAPI + SQLAlchemy, incluyendo autenticación JWT con roles (admin / cliente), rate limiting y headers de seguridad (X-Frame-Options, CSP)</li>
+      <li>Integré servicio de correo automático para notificaciones de cotizaciones y cambios de estado, reduciendo tiempo de respuesta al cliente</li>
+      <li>Desarrollé generación de PDFs de cotizaciones descargables directamente desde el portal</li>
+      <li>Implementé historial de estados de cotizaciones con trazabilidad completa para el equipo de ventas</li>
+    </ul>
+  </div>
+
+  <!-- JUST MARKETING -->
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">Just Marketing — Agencia de Marketing Digital</span>
+      <span class="entry-dates">Enero 2022 – Noviembre 2022</span>
+    </div>
+    <div class="entry-subtitle">Desarrollador Web · Community Manager</div>
+    <ul>
+      <li>Desarrollo y mantenimiento de sitios web para clientes de la agencia usando HTML, CSS y JavaScript</li>
+      <li>Gestión de redes sociales y estrategias de inbound marketing para cuentas de clientes</li>
+      <li>Colaboración en campañas digitales bajo la dirección del área creativa</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════ PROJECTS ══════════════════ -->
+<div class="section">
+  <div class="section-title">Proyectos Destacados</div>
+
+  <!-- Dislogos Platform -->
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">Dislogos Web Platform</span>
+    </div>
+    <div class="entry-subtitle">Plataforma full-stack para empresa de impresión litográfica</div>
+    <ul>
+      <li>API REST completa con FastAPI: autenticación dual (admin/cliente), cotizaciones, pedidos, catálogo y panel de administración</li>
+      <li>Lógica de cálculo de precios dinámico con descuentos por volumen y multiplicadores de materiales</li>
+      <li>Notificaciones de email asíncronas y generación de PDFs de cotizaciones</li>
+    </ul>
+    <p class="stack"><strong>Stack:</strong> Python, FastAPI, SQLAlchemy, SQLite, JWT, Vanilla JS, HTML5, CSS3</p>
+  </div>
+
+  <!-- Imprenta Network -->
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">Imprenta Network</span>
+    </div>
+    <div class="entry-subtitle">Aplicación web con Next.js y Supabase</div>
+    <ul>
+      <li>Plataforma construida con Next.js 16, React 19 y TypeScript con arquitectura de componentes moderna</li>
+      <li>Integración con Supabase como backend-as-a-service para autenticación y base de datos PostgreSQL</li>
+      <li>UI construida con Tailwind CSS v4 y shadcn/ui, implementando sistema de temas con next-themes</li>
+    </ul>
+    <p class="stack"><strong>Stack:</strong> Next.js 16, React 19, TypeScript, Tailwind CSS v4, Supabase, shadcn/ui</p>
+  </div>
+
+  <!-- HustleLook -->
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">HustleLook — Streetwear Brand</span>
+    </div>
+    <div class="entry-subtitle">Landing page de marca de ropa con diseño visual avanzado</div>
+    <ul>
+      <li>Cursor personalizado, animaciones de entrada, preloader y efectos de paralax implementados con CSS y JS vanilla</li>
+      <li>Diseño brutalist con sistema de tipografía y variables CSS personalizadas</li>
+    </ul>
+    <p class="stack"><strong>Stack:</strong> HTML5, CSS3, JavaScript, Custom Animations</p>
+  </div>
+
+  <!-- VictorWeb -->
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">VictorWeb — Portfolio Personal</span>
+      <span class="entry-dates"><a href="https://victordeleon11.github.io/VictorWeb/" target="_blank">victordeleon11.github.io/VictorWeb</a></span>
+    </div>
+    <div class="entry-subtitle">Portfolio con estética de terminal interactiva</div>
+    <ul>
+      <li>Interfaz tipo terminal con navegación por tabs, historial de comandos y autocompletado</li>
+      <li>ASCII art, grain effect animado y tipografía monoespaciada — cero dependencias externas</li>
+      <li>Diseño completamente responsivo con soporte para prefers-reduced-motion</li>
+    </ul>
+    <p class="stack"><strong>Stack:</strong> HTML5, CSS3, Vanilla JS — zero dependencies</p>
+  </div>
+
+  <!-- ProBall -->
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">ProBall — Sports Brand Landing</span>
+    </div>
+    <div class="entry-subtitle">Propuesta de landing page para marca deportiva</div>
+    <ul>
+      <li>Diseño de propuesta visual con variantes de paleta (color y blanco/negro) para presentación a cliente</li>
+    </ul>
+    <p class="stack"><strong>Stack:</strong> HTML5, CSS3</p>
+  </div>
+
+</div>
+
+<!-- ══════════════════ EDUCATION ══════════════════ -->
+<div class="section">
+  <div class="section-title">Educación</div>
+
+  <div class="edu-entry">
+    <div class="edu-left">
+      <div class="edu-title">Universidad Mariano Gálvez de Guatemala</div>
+      <div class="edu-sub">Ingeniería en Sistemas Informáticos — 7mo Semestre</div>
+    </div>
+    <div class="edu-right">2021 – Presente</div>
+  </div>
+
+  <div class="edu-entry">
+    <div class="edu-left">
+      <div class="edu-title">Centro de Estudios Diversificado (CED)</div>
+      <div class="edu-sub">Bachillerato en Computación</div>
+    </div>
+    <div class="edu-right">2019 – 2020</div>
+  </div>
+</div>
+
+<!-- ══════════════════ CERTIFICATIONS ══════════════════ -->
+<div class="section">
+  <div class="section-title">Certificaciones y Cursos</div>
+  <div class="cert-list">
+    <span>• Community Manager</span>
+    <span>• Advanced Marketing</span>
+    <span>• Microsoft Word (Certificación Oficial)</span>
+    <span>• Microsoft Excel (Certificación Oficial)</span>
+<span>• HTML, CSS & JavaScript</span>
+  </div>
+</div>
+
+<!-- ══════════════════ REFERENCES ══════════════════ -->
+<div class="section">
+  <div class="section-title">Referencias</div>
+  <div class="cert-list">
+    <span>• Lic. David Molina — disponibles a solicitud</span>
+    <span>• Dr. Luis García — disponibles a solicitud</span>
+  </div>
+</div>
+
+</body>
+</html>

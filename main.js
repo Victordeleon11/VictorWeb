@@ -38,9 +38,9 @@ function getHome() {
     { type: 'mid',  text: '  full-stack developer  ·  guatemala  ·  available' },
     { type: 'default', text: '' },
     { type: 'stats', stats: [
-      { num: '3+',  label: 'years exp.' },
-      { num: '4',   label: 'projects shipped' },
-      { num: '2025', label: 'currently @ BSCI' },
+      { num: '3+',         label: 'years exp.' },
+      { num: '5',          label: 'projects shipped' },
+      { num: 'available',  label: 'for freelance' },
     ]},
     { type: 'default', text: '' },
     { type: 'dim',  text: '  python  ·  fastapi  ·  react  ·  next.js  ·  typescript  ·  tailwind' },
@@ -53,7 +53,7 @@ function getHome() {
       { label: '[contact]',  tab: 'contact',  cmd: 'contact' },
     ]},
     { type: 'default', text: '' },
-    { type: 'dim', text: '  or type a command below  ·  try "help"' },
+    { type: 'dim', text: '  click a tab above  ·  or type a command  ·  try "help"' },
     { type: 'default', text: '' },
   ];
 }
@@ -103,49 +103,39 @@ function getProjects() {
     { type: 'mid',  text: '  projects/  — 5 entries' },
     { type: 'default', text: '' },
 
-    { type: 'separator', text: '  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' },
-    { type: 'default', text: '  dislogos-web', badge: 'live' },
-    { type: 'separator', text: '  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' },
-    { type: 'default', text: '  full-stack platform for a lithographic printing company.' },
-    { type: 'dim',    text: '  python · fastapi · sqlalchemy · sqlite · jwt · vanilla js' },
-    { type: 'default', text: '  rest api · dual auth · dynamic pricing · pdf quotes · emails' },
-    { type: 'link',   text: '  → ', href: 'https://dislogosgt.com', label: 'dislogosgt.com' },
-    { type: 'default', text: '' },
+    { type: 'project-start', text: '  dislogos-web', badge: 'live' },
+    { type: 'project-body',  text: '  full-stack platform for a lithographic printing company.' },
+    { type: 'project-dim',   text: '  python · fastapi · sqlalchemy · sqlite · jwt · vanilla js' },
+    { type: 'project-body',  text: '  rest api · dual auth · dynamic pricing · pdf quotes · emails' },
+    { type: 'project-link',  text: '  → ', href: 'https://dislogosgt.com', label: 'dislogosgt.com' },
+    { type: 'project-end',   text: '' },
 
-    { type: 'separator', text: '  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' },
-    { type: 'default', text: '  imprenta-network', badge: 'live' },
-    { type: 'separator', text: '  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' },
-    { type: 'default', text: '  modern web app for a printing network platform.' },
-    { type: 'dim',    text: '  next.js 16 · react 19 · typescript · supabase · tailwind v4' },
-    { type: 'default', text: '  ssr · supabase auth · dark mode · shadcn/ui components' },
-    { type: 'dim',    text: '  → [private repo]' },
-    { type: 'default', text: '' },
+    { type: 'project-start', text: '  imprenta-network', badge: 'live' },
+    { type: 'project-body',  text: '  modern web app for a printing network platform.' },
+    { type: 'project-dim',   text: '  next.js 16 · react 19 · typescript · supabase · tailwind v4' },
+    { type: 'project-body',  text: '  ssr · supabase auth · dark mode · shadcn/ui components' },
+    { type: 'project-dim',   text: '  → [private repo]' },
+    { type: 'project-end',   text: '' },
 
-    { type: 'separator', text: '  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' },
-    { type: 'default', text: '  hustlelook', badge: 'soon' },
-    { type: 'separator', text: '  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' },
-    { type: 'default', text: '  brutalist streetwear brand landing page.' },
-    { type: 'dim',    text: '  html · css · vanilla js — zero dependencies' },
-    { type: 'default', text: '  custom cursor · entrance animations · parallax · brutalist typo' },
-    { type: 'dim',    text: '  → [coming soon]' },
-    { type: 'default', text: '' },
+    { type: 'project-start', text: '  hustlelook', badge: 'soon' },
+    { type: 'project-body',  text: '  brutalist streetwear brand landing page.' },
+    { type: 'project-dim',   text: '  html · css · vanilla js — zero dependencies' },
+    { type: 'project-body',  text: '  custom cursor · entrance animations · parallax · brutalist typo' },
+    { type: 'project-dim',   text: '  → [coming soon]' },
+    { type: 'project-end',   text: '' },
 
-    { type: 'separator', text: '  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' },
-    { type: 'default', text: '  victorweb', badge: 'live' },
-    { type: 'separator', text: '  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' },
-    { type: 'default', text: '  this portfolio — terminal-style personal site.' },
-    { type: 'dim',    text: '  html · css · vanilla js — zero dependencies' },
-    { type: 'default', text: '  tab navigation · typewriter · ascii art · grain effect' },
-    { type: 'link',   text: '  → ', href: 'https://github.com/Victordeleon11/VictorWeb', label: 'github.com/Victordeleon11/VictorWeb' },
-    { type: 'default', text: '' },
+    { type: 'project-start', text: '  victorweb', badge: 'live' },
+    { type: 'project-body',  text: '  this portfolio — terminal-style personal site.' },
+    { type: 'project-dim',   text: '  html · css · vanilla js — zero dependencies' },
+    { type: 'project-body',  text: '  tab navigation · ascii art · grain effect · zero deps' },
+    { type: 'project-link',  text: '  → ', href: 'https://github.com/Victordeleon11/VictorWeb', label: 'github.com/Victordeleon11/VictorWeb' },
+    { type: 'project-end',   text: '' },
 
-    { type: 'separator', text: '  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' },
-    { type: 'default', text: '  proball', badge: 'dim' },
-    { type: 'separator', text: '  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' },
-    { type: 'default', text: '  visual proposal for a sports brand landing page.' },
-    { type: 'dim',    text: '  html · css — two palette variants for client presentation' },
-    { type: 'dim',    text: '  → [concept only]' },
-    { type: 'default', text: '' },
+    { type: 'project-start', text: '  proball', badge: 'dim' },
+    { type: 'project-body',  text: '  visual proposal for a sports brand landing page.' },
+    { type: 'project-dim',   text: '  html · css — two palette variants for client presentation' },
+    { type: 'project-dim',   text: '  → [concept only]' },
+    { type: 'project-end',   text: '' },
   ];
 }
 
@@ -178,6 +168,7 @@ function getHelp() {
     { type: 'default', text: '  whoami            about me' },
     { type: 'default', text: '  ls projects/      list projects' },
     { type: 'default', text: '  contact           contact info' },
+    { type: 'default', text: '  cv                open curriculum vitae' },
     { type: 'default', text: '  open <url>        open a URL' },
     { type: 'default', text: '  clear             clear screen' },
     { type: 'default', text: '  neofetch          system info' },
@@ -214,6 +205,10 @@ const COMMANDS = {
   contact()   { return getContact(); },
   help()      { return getHelp(); },
   neofetch()  { return getNeofetch(); },
+  cv() {
+    window.open('./cv.html', '_blank', 'noopener');
+    return [{ type: 'dim', text: '  opening cv...' }];
+  },
 
   ls(args) {
     const arg = (args[0] || '').replace(/\/$/, '').toLowerCase();
@@ -331,6 +326,48 @@ function renderLine(line) {
 
   if (line.type === 'link' && line.href) {
     div.className = 'line line--default';
+    if (line.text) div.appendChild(document.createTextNode(line.text));
+    const a = document.createElement('a');
+    a.className = 'ext-link';
+    a.href = line.href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = line.label || line.href;
+    div.appendChild(a);
+    output.appendChild(div);
+    return;
+  }
+
+  if (line.type === 'project-start') {
+    div.className = 'line project-card project-card--start';
+    div.appendChild(document.createTextNode(line.text || ''));
+    if (line.badge) {
+      const b  = document.createElement('span');
+      const cl = line.badge === 'live' ? 'badge-live' : line.badge === 'wip' ? 'badge-wip' : line.badge === 'soon' ? 'badge-wip' : 'badge-dim';
+      b.className = cl;
+      const labels = { live: '[live]', wip: '[wip]', soon: '[coming soon]', dim: '[——]' };
+      b.textContent = labels[line.badge] || line.badge;
+      div.appendChild(b);
+    }
+    output.appendChild(div);
+    return;
+  }
+
+  if (line.type === 'project-end') {
+    div.className = 'line project-card project-card--end';
+    output.appendChild(div);
+    return;
+  }
+
+  if (line.type === 'project-body' || line.type === 'project-dim') {
+    div.className = `line project-card ${line.type === 'project-dim' ? 'line--dim' : 'line--default'}`;
+    div.textContent = line.text || '';
+    output.appendChild(div);
+    return;
+  }
+
+  if (line.type === 'project-link') {
+    div.className = 'line project-card line--default';
     if (line.text) div.appendChild(document.createTextNode(line.text));
     const a = document.createElement('a');
     a.className = 'ext-link';
@@ -467,7 +504,7 @@ function tabComplete() {
   if (!val) return;
   const candidates = [
     ...Object.keys(COMMANDS),
-    'ls projects/', 'cat about.md', 'cat contact.md',
+    'ls projects/', 'cat about.md', 'cat contact.md', 'cv',
   ];
   const last  = val.split(' ').pop();
   const match = candidates.find(c => c !== val && c.startsWith(last));

@@ -19,7 +19,7 @@ const WM = {
     this.open.add(id);
     this.setDock(id, true);
     document.getElementById('desktop-hint')?.classList.add('hidden');
-    if (id === 'terminal') termInit();
+    if (id === 'terminal') { termInit(); setTimeout(() => document.getElementById('term-in')?.focus(), 50); }
     this.restorePosition(id, win);
   },
 
@@ -72,6 +72,7 @@ const WM = {
     document.querySelectorAll('.window').forEach(w => w.classList.remove('focused'));
     const win = document.getElementById(`win-${id}`);
     if (win) { win.style.zIndex = ++this.z; win.classList.add('focused'); }
+    if (id === 'terminal') setTimeout(() => document.getElementById('term-in')?.focus(), 50);
   },
 
   setDock(id, active) {

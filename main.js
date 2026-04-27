@@ -313,6 +313,63 @@ function termInit() {
   document.getElementById('term-body')?.addEventListener('click', () => input.focus());
 }
 
+/* ── Boot screen ── */
+function runBoot(onDone) {
+  const boot     = document.getElementById('boot');
+  const lines    = document.getElementById('boot-lines');
+  const barWrap  = document.getElementById('boot-bar-wrap') || boot.querySelector('.boot__bar-wrap');
+  const bar      = document.getElementById('boot-bar');
+
+  if (!boot || noMotion) { boot?.classList.add('hidden'); onDone(); return; }
+
+  const LINES = [
+    { text: 'VictorOS 2.0 — booting...', cls: '' },
+    { text: '► loading kernel modules       [ok]', cls: 'ok' },
+    { text: '► mounting filesystem          [ok]', cls: 'ok' },
+    { text: '► initializing window manager  [ok]', cls: 'ok' },
+    { text: '► connecting to the internet   [ok]', cls: 'ok' },
+    { text: '► loading portfolio assets     [ok]', cls: 'ok' },
+    { text: '', cls: 'dim' },
+    { text: 'welcome, victor@dev', cls: '' },
+  ];
+
+  let i = 0;
+  let charDelay = 18;
+
+  function addLine() {
+    if (i >= LINES.length) {
+      barWrap.classList.add('visible');
+      animateBar();
+      return;
+    }
+    const l = LINES[i++];
+    const span = document.createElement('span');
+    span.className = `boot__line${l.cls ? ' boot__line--' + l.cls : ''}`;
+    span.textContent = l.text;
+    const delay = l.text.length * charDelay;
+    span.style.animationDuration = `${delay}ms`;
+    lines.appendChild(span);
+    setTimeout(addLine, delay + 80);
+  }
+
+  function animateBar() {
+    let pct = 0;
+    const iv = setInterval(() => {
+      pct += 2;
+      bar.style.width = pct + '%';
+      if (pct >= 100) {
+        clearInterval(iv);
+        setTimeout(() => {
+          boot.classList.add('fade-out');
+          setTimeout(() => { boot.classList.add('hidden'); onDone(); }, 650);
+        }, 300);
+      }
+    }, 18);
+  }
+
+  addLine();
+}
+
 /* ── Init ── */
 document.addEventListener('DOMContentLoaded', () => {
   // enable drag on all windows
@@ -346,9 +403,11 @@ document.addEventListener('DOMContentLoaded', () => {
   clock();
   setInterval(clock, 15000);
 
-  // open about + projects on load
-  setTimeout(() => {
-    WM.show('about');
-    setTimeout(() => WM.show('projects'), 180);
-  }, 350);
+  // run boot → then open windows
+  runBoot(() => {
+    setTimeout(() => {
+      WM.show('about');
+      setTimeout(() => WM.show('projects'), 180);
+    }, 200);
+  });
 });

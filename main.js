@@ -151,6 +151,7 @@ function getContact() {
     { type: 'default', text: '  phone       +502 4635-3800' },
     { type: 'default', text: '  location    Guatemala, GT' },
     { type: 'default', text: '' },
+    { type: 'link', text: '  portfolio → ', href: 'https://victordeleon11.github.io/VictorWeb/', label: 'victordeleon11.github.io/VictorWeb' },
     { type: 'link', text: '  github    → ', href: 'https://github.com/Victordeleon11',           label: 'github.com/Victordeleon11' },
     { type: 'link', text: '  linkedin  → ', href: 'https://www.linkedin.com/in/victordeleon16/', label: 'linkedin.com/in/victordeleon16' },
     { type: 'default', text: '' },

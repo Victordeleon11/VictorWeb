@@ -1,543 +1,354 @@
-/* ============================================================
-   Victor de León — Terminal Portfolio
-   ============================================================ */
+/* ================================================
+   Victor de León — OS Portfolio
+   ================================================ */
 
+const isMobile = () => window.innerWidth < 768;
 const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ── DOM ── */
-let output, inputEl, promptEl, cursorEl, titleEl;
+/* ── Window Manager ── */
+const WM = {
+  z: 100,
+  open: new Set(),
 
-/* ── State ── */
-const state = {
-  cwd: '~',
-  activeTab: 'home',
-  history: [],
-  historyIndex: -1,
-  timers: [],
-};
-
-/* ── Tabs → commands ── */
-const TAB_CMD = {
-  home:     'home',
-  about:    'whoami',
-  projects: 'ls projects/',
-  contact:  'contact',
-};
-
-/* ── Content ── */
-
-function getHome() {
-  return [
-    { type: 'ascii', text: ' ██╗   ██╗██╗ ██████╗████████╗ ██████╗ ██████╗ ' },
-    { type: 'ascii', text: ' ██║   ██║██║██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗' },
-    { type: 'ascii', text: ' ██║   ██║██║██║        ██║   ██║   ██║██████╔╝ ' },
-    { type: 'ascii', text: ' ╚██╗ ██╔╝██║██║        ██║   ██║   ██║██╔══██╗ ' },
-    { type: 'ascii', text: '  ╚████╔╝ ██║╚██████╗   ██║   ╚██████╔╝██║  ██║ ' },
-    { type: 'ascii', text: '   ╚═══╝  ╚═╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝ ' },
-    { type: 'default', text: '' },
-    { type: 'mid',  text: '  full-stack developer  ·  guatemala  ·  available' },
-    { type: 'default', text: '' },
-    { type: 'stats', stats: [
-      { num: '3+',         label: 'years exp.' },
-      { num: '5',          label: 'projects shipped' },
-      { num: 'available',  label: 'for freelance' },
-    ]},
-    { type: 'default', text: '' },
-    { type: 'dim',  text: '  python  ·  fastapi  ·  react  ·  next.js  ·  typescript  ·  tailwind' },
-    { type: 'default', text: '' },
-    { type: 'separator', text: '  ─────────────────────────────────────────────────────' },
-    { type: 'default', text: '' },
-    { type: 'links', text: '  navigate →  ', links: [
-      { label: '[about]',    tab: 'about',    cmd: 'whoami' },
-      { label: '[projects]', tab: 'projects', cmd: 'ls projects/' },
-      { label: '[contact]',  tab: 'contact',  cmd: 'contact' },
-    ]},
-    { type: 'default', text: '' },
-    { type: 'dim', text: '  click a tab above  ·  or type a command  ·  try "help"' },
-    { type: 'default', text: '' },
-  ];
-}
-
-function getAbout() {
-  return [
-    { type: 'default', text: '' },
-    { type: 'accent', text: '  victor josé de león garrido' },
-    { type: 'mid',    text: '  full-stack developer  ·  guatemala, GT' },
-    { type: 'default', text: '' },
-    { type: 'separator', text: '  ───────────────────────────────────────────────────' },
-    { type: 'default', text: '' },
-    { type: 'default', text: '  3+ years building full-stack web applications.' },
-    { type: 'default', text: '  i care about clean code, real architecture,' },
-    { type: 'default', text: '  and products that actually work in production.' },
-    { type: 'default', text: '' },
-    { type: 'separator', text: '  ── experience ──────────────────────────────────────' },
-    { type: 'default', text: '' },
-    { type: 'accent',  text: '  BSCI · Proyecto Draco                  Jan 2025 – now' },
-    { type: 'default', text: '  Banco G&T Continental · internal reporting and systems' },
-    { type: 'default', text: '' },
-    { type: 'accent',  text: '  Dislogos — Dev + Support               Dec 2022 – Jun 2024' },
-    { type: 'default', text: '  full-stack platform: FastAPI, JWT, PDF generation, emails' },
-    { type: 'default', text: '' },
-    { type: 'accent',  text: '  Just Marketing — Dev + Community Mgr   Jan 2022 – Nov 2022' },
-    { type: 'default', text: '  client websites, inbound marketing strategy' },
-    { type: 'default', text: '' },
-    { type: 'separator', text: '  ── stack ───────────────────────────────────────────' },
-    { type: 'default', text: '' },
-    { type: 'default', text: '  languages   python  javascript  typescript  html  css' },
-    { type: 'default', text: '  frontend    react  next.js  tailwind  shadcn/ui' },
-    { type: 'default', text: '  backend     fastapi  sqlalchemy  jwt  rest apis' },
-    { type: 'default', text: '  databases   sqlite  supabase (postgresql)' },
-    { type: 'default', text: '  tools       git  railway  n8n  lazyvim' },
-    { type: 'default', text: '' },
-    { type: 'separator', text: '  ── education ────────────────────────────────────────' },
-    { type: 'default', text: '' },
-    { type: 'default', text: '  Universidad Mariano Gálvez — Systems Engineering  2021–now' },
-    { type: 'default', text: '  7th semester in progress.' },
-    { type: 'default', text: '' },
-  ];
-}
-
-function getProjects() {
-  return [
-    { type: 'default', text: '' },
-    { type: 'mid',  text: '  projects/  — 5 entries' },
-    { type: 'default', text: '' },
-
-    { type: 'project-start', text: '  dislogos-web', badge: 'live' },
-    { type: 'project-body',  text: '  full-stack platform for a lithographic printing company.' },
-    { type: 'project-dim',   text: '  python · fastapi · sqlalchemy · sqlite · jwt · vanilla js' },
-    { type: 'project-body',  text: '  rest api · dual auth · dynamic pricing · pdf quotes · emails' },
-    { type: 'project-link',  text: '  → ', href: 'https://dislogosgt.com', label: 'dislogosgt.com' },
-    { type: 'project-end',   text: '' },
-
-    { type: 'project-start', text: '  imprenta-network', badge: 'live' },
-    { type: 'project-body',  text: '  modern web app for a printing network platform.' },
-    { type: 'project-dim',   text: '  next.js 16 · react 19 · typescript · supabase · tailwind v4' },
-    { type: 'project-body',  text: '  ssr · supabase auth · dark mode · shadcn/ui components' },
-    { type: 'project-dim',   text: '  → [private repo]' },
-    { type: 'project-end',   text: '' },
-
-    { type: 'project-start', text: '  hustlelook', badge: 'soon' },
-    { type: 'project-body',  text: '  brutalist streetwear brand landing page.' },
-    { type: 'project-dim',   text: '  html · css · vanilla js — zero dependencies' },
-    { type: 'project-body',  text: '  custom cursor · entrance animations · parallax · brutalist typo' },
-    { type: 'project-dim',   text: '  → [coming soon]' },
-    { type: 'project-end',   text: '' },
-
-    { type: 'project-start', text: '  victorweb', badge: 'live' },
-    { type: 'project-body',  text: '  this portfolio — terminal-style personal site.' },
-    { type: 'project-dim',   text: '  html · css · vanilla js — zero dependencies' },
-    { type: 'project-body',  text: '  tab navigation · ascii art · grain effect · zero deps' },
-    { type: 'project-link',  text: '  → ', href: 'https://github.com/Victordeleon11/VictorWeb', label: 'github.com/Victordeleon11/VictorWeb' },
-    { type: 'project-end',   text: '' },
-
-    { type: 'project-start', text: '  proball', badge: 'dim' },
-    { type: 'project-body',  text: '  visual proposal for a sports brand landing page.' },
-    { type: 'project-dim',   text: '  html · css — two palette variants for client presentation' },
-    { type: 'project-dim',   text: '  → [concept only]' },
-    { type: 'project-end',   text: '' },
-  ];
-}
-
-function getContact() {
-  return [
-    { type: 'default', text: '' },
-    { type: 'accent', text: '  ── contact ──────────────────────────────────────────' },
-    { type: 'default', text: '' },
-    { type: 'success', text: '  ● available for freelance projects' },
-    { type: 'default', text: '' },
-    { type: 'default', text: '  email       deleonvictorjose06@gmail.com' },
-    { type: 'default', text: '  phone       +502 4635-3800' },
-    { type: 'default', text: '  location    Guatemala, GT' },
-    { type: 'default', text: '' },
-    { type: 'link', text: '  portfolio → ', href: 'https://victordeleon11.github.io/VictorWeb/', label: 'victordeleon11.github.io/VictorWeb' },
-    { type: 'link', text: '  github    → ', href: 'https://github.com/Victordeleon11',           label: 'github.com/Victordeleon11' },
-    { type: 'link', text: '  linkedin  → ', href: 'https://www.linkedin.com/in/victordeleon16/', label: 'linkedin.com/in/victordeleon16' },
-    { type: 'default', text: '' },
-    { type: 'dim',  text: '  reply within 24h.' },
-    { type: 'default', text: '' },
-  ];
-}
-
-function getHelp() {
-  return [
-    { type: 'default', text: '' },
-    { type: 'accent',  text: '  commands' },
-    { type: 'default', text: '' },
-    { type: 'default', text: '  home              landing page' },
-    { type: 'default', text: '  whoami            about me' },
-    { type: 'default', text: '  ls projects/      list projects' },
-    { type: 'default', text: '  contact           contact info' },
-    { type: 'default', text: '  cv                open curriculum vitae' },
-    { type: 'default', text: '  open <url>        open a URL' },
-    { type: 'default', text: '  clear             clear screen' },
-    { type: 'default', text: '  neofetch          system info' },
-    { type: 'default', text: '' },
-    { type: 'dim',     text: '  ↑↓  command history   tab  autocomplete' },
-    { type: 'default', text: '' },
-  ];
-}
-
-function getNeofetch() {
-  return [
-    { type: 'default', text: '' },
-    { type: 'ascii', text: '       ██████╗ ███████╗██╗   ██╗' },
-    { type: 'ascii', text: '       ██╔══██╗██╔════╝██║   ██║' },
-    { type: 'ascii', text: '       ██║  ██║█████╗  ██║   ██║' },
-    { type: 'ascii', text: '       ██║  ██║██╔══╝  ╚██╗ ██╔╝' },
-    { type: 'ascii', text: '       ██████╔╝███████╗ ╚████╔╝ ' },
-    { type: 'ascii', text: '       ╚═════╝ ╚══════╝  ╚═══╝  ' },
-    { type: 'default', text: '' },
-    { type: 'default', text: '  OS         VictorOS 1.0 (Guatemala Linux)' },
-    { type: 'default', text: '  shell      victor-shell v2026' },
-    { type: 'default', text: '  stack      python · fastapi · react · next.js' },
-    { type: 'success', text: '  status     ● available for freelance' },
-    { type: 'default', text: '  coffee     always' },
-    { type: 'default', text: '' },
-  ];
-}
-
-/* ── Command registry ── */
-const COMMANDS = {
-  home()      { return getHome(); },
-  whoami()    { return getAbout(); },
-  about()     { return getAbout(); },
-  contact()   { return getContact(); },
-  help()      { return getHelp(); },
-  neofetch()  { return getNeofetch(); },
-  cv() {
-    window.open('./cv.html', '_blank', 'noopener');
-    return [{ type: 'dim', text: '  opening cv...' }];
+  show(id) {
+    const win = document.getElementById(`win-${id}`);
+    if (!win) return;
+    win.classList.add('open');
+    win.classList.remove('minimized');
+    this.focus(id);
+    this.open.add(id);
+    this.setDock(id, true);
+    document.getElementById('desktop-hint')?.classList.add('hidden');
+    if (id === 'terminal') termInit();
   },
 
-  ls(args) {
-    const arg = (args[0] || '').replace(/\/$/, '').toLowerCase();
-    if (!arg || arg === '~') {
-      return [
-        { type: 'default', text: '' },
-        { type: 'accent',  text: '  about.md    contact.md    projects/' },
-        { type: 'default', text: '' },
+  hide(id) {
+    const win = document.getElementById(`win-${id}`);
+    if (!win) return;
+    win.classList.remove('open', 'minimized', 'focused');
+    this.open.delete(id);
+    this.setDock(id, false);
+  },
+
+  minimize(id) {
+    const win = document.getElementById(`win-${id}`);
+    if (!win) return;
+    win.classList.remove('open', 'focused');
+    win.classList.add('minimized');
+  },
+
+  fullscreen(id) {
+    const win = document.getElementById(`win-${id}`);
+    if (!win) return;
+    if (win.dataset.fs === '1') {
+      win.style.cssText = win.dataset.prev || '';
+      delete win.dataset.fs;
+    } else {
+      win.dataset.prev = win.style.cssText;
+      win.style.cssText = 'top:0!important;left:0!important;width:100%!important;height:100%!important;border-radius:0!important;z-index:' + (++this.z);
+      win.dataset.fs = '1';
+    }
+  },
+
+  focus(id) {
+    document.querySelectorAll('.window').forEach(w => w.classList.remove('focused'));
+    const win = document.getElementById(`win-${id}`);
+    if (win) { win.style.zIndex = ++this.z; win.classList.add('focused'); }
+  },
+
+  setDock(id, active) {
+    document.querySelector(`.dock-btn[data-win="${id}"]`)?.classList.toggle('active', active);
+  },
+
+  toggle(id) {
+    const win = document.getElementById(`win-${id}`);
+    if (!win) return;
+    if (win.classList.contains('open')) this.focus(id);
+    else this.show(id);
+  },
+};
+
+/* ── Drag ── */
+function enableDrag(win) {
+  const chrome = win.querySelector('.window__chrome');
+  if (!chrome) return;
+  let active = false, ox = 0, oy = 0;
+
+  chrome.addEventListener('mousedown', e => {
+    if (e.target.classList.contains('dot') || isMobile()) return;
+    active = true;
+    const r = win.getBoundingClientRect();
+    ox = e.clientX - r.left;
+    oy = e.clientY - r.top;
+    WM.focus(win.id.replace('win-', ''));
+    e.preventDefault();
+  });
+
+  document.addEventListener('mousemove', e => {
+    if (!active) return;
+    const d = document.getElementById('desktop').getBoundingClientRect();
+    const x = Math.max(0, Math.min(e.clientX - d.left - ox, d.width - win.offsetWidth));
+    const y = Math.max(0, Math.min(e.clientY - d.top - oy, d.height - 38));
+    win.style.left = x + 'px';
+    win.style.top  = y + 'px';
+  });
+
+  document.addEventListener('mouseup', () => { active = false; });
+}
+
+/* ── Position windows on load ── */
+function positionWindows() {
+  if (isMobile()) return;
+  const d = document.getElementById('desktop');
+  const dw = d.offsetWidth;
+  const dh = d.offsetHeight;
+
+  const positions = {
+    about:    { x: Math.max(20, dw * 0.05),        y: 20 },
+    projects: { x: Math.max(60, dw * 0.5 - 320),   y: 40 },
+    contact:  { x: Math.max(40, dw * 0.5 - 200),   y: 60 },
+    terminal: { x: Math.max(80, dw * 0.55),         y: 30 },
+    cv:       { x: Math.max(100, dw * 0.65),        y: 50 },
+  };
+
+  Object.entries(positions).forEach(([id, pos]) => {
+    const win = document.getElementById(`win-${id}`);
+    if (!win) return;
+    const ww = win.offsetWidth || parseInt(win.style.width) || 500;
+    const wh = win.offsetHeight || parseInt(win.style.height) || 400;
+    win.style.left = Math.min(pos.x, dw - ww - 20) + 'px';
+    win.style.top  = Math.min(pos.y, dh - wh - 20) + 'px';
+  });
+}
+
+/* ── Clock ── */
+function clock() {
+  const el = document.getElementById('clock');
+  if (!el) return;
+  const n = new Date();
+  const days   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const h = String(n.getHours()).padStart(2,'0');
+  const m = String(n.getMinutes()).padStart(2,'0');
+  el.textContent = `${days[n.getDay()]} ${months[n.getMonth()]} ${n.getDate()}  ${h}:${m}`;
+}
+
+/* ── Terminal ── */
+let termBooted = false;
+
+function termInit() {
+  if (termBooted) return;
+  termBooted = true;
+
+  const out    = document.getElementById('term-out');
+  const input  = document.getElementById('term-in');
+  const cursor = document.getElementById('term-cur');
+  if (!out || !input) return;
+
+  const hist = [];
+  let hi = -1;
+  const timers = [];
+
+  const CMDS = {
+    help: () => [
+      { t:'default', s:'' },
+      { t:'accent',  s:'  commands' },
+      { t:'default', s:'' },
+      { t:'default', s:'  whoami          about me' },
+      { t:'default', s:'  ls projects/    list projects' },
+      { t:'default', s:'  contact         contact info' },
+      { t:'default', s:'  neofetch        system info' },
+      { t:'default', s:'  clear           clear screen' },
+      { t:'default', s:'' },
+      { t:'dim',     s:'  ↑↓ history   tab autocomplete' },
+      { t:'default', s:'' },
+    ],
+    whoami: () => [
+      { t:'default', s:'' },
+      { t:'accent',  s:'  victor josé de león garrido' },
+      { t:'mid',     s:'  full-stack developer · guatemala, GT' },
+      { t:'default', s:'' },
+      { t:'default', s:'  3+ years building full-stack web applications.' },
+      { t:'default', s:'  clean code, real architecture, products that work.' },
+      { t:'default', s:'' },
+      { t:'dim',     s:'  python · fastapi · react · next.js · typescript' },
+      { t:'default', s:'' },
+    ],
+    neofetch: () => [
+      { t:'default', s:'' },
+      { t:'accent',  s:'       ██████╗ ███████╗██╗   ██╗' },
+      { t:'accent',  s:'       ██╔══██╗██╔════╝██║   ██║' },
+      { t:'accent',  s:'       ██║  ██║█████╗  ██║   ██║' },
+      { t:'accent',  s:'       ██║  ██║██╔══╝  ╚██╗ ██╔╝' },
+      { t:'accent',  s:'       ██████╔╝███████╗ ╚████╔╝ ' },
+      { t:'accent',  s:'       ╚═════╝ ╚══════╝  ╚═══╝  ' },
+      { t:'default', s:'' },
+      { t:'default', s:'  OS        VictorOS 2.0' },
+      { t:'default', s:'  shell     victor-shell v2026' },
+      { t:'default', s:'  stack     python · fastapi · react · next.js' },
+      { t:'success', s:'  status    ● available for freelance' },
+      { t:'default', s:'  coffee    always' },
+      { t:'default', s:'' },
+    ],
+    contact: () => [
+      { t:'default', s:'' },
+      { t:'accent',  s:'  ── contact ─────────────────────────' },
+      { t:'default', s:'' },
+      { t:'success', s:'  ● available for freelance' },
+      { t:'default', s:'' },
+      { t:'default', s:'  email     deleonvictorjose06@gmail.com' },
+      { t:'default', s:'  linkedin  linkedin.com/in/victordeleon16' },
+      { t:'default', s:'  github    github.com/Victordeleon11' },
+      { t:'default', s:'  location  Guatemala City, GT' },
+      { t:'default', s:'' },
+    ],
+    ls: (args) => {
+      const a = (args[0] || '').replace(/\/$/, '').toLowerCase();
+      if (!a || a === '~') return [
+        { t:'default', s:'' },
+        { t:'accent',  s:'  about.md   projects/   contact.md   cv.html' },
+        { t:'default', s:'' },
       ];
-    }
-    if (arg === 'projects' || arg === '~/projects') {
-      return getProjects();
-    }
-    return [{ type: 'error', text: `  ls: ${args[0]}: no such directory` }];
-  },
-
-  open(args) {
-    if (!args[0]) return [{ type: 'error', text: '  usage: open <url>' }];
-    const url = args[0].startsWith('http') ? args[0] : 'https://' + args[0];
-    window.open(url, '_blank', 'noopener');
-    return [{ type: 'dim', text: `  opening ${url}...` }];
-  },
-
-  clear() {
-    cancelTimers();
-    output.innerHTML = '';
-    return null;
-  },
-};
-
-/* ── Execute ── */
-function execute(raw, echo = true) {
-  const trimmed = raw.trim();
-  if (!trimmed) return;
-
-  if (echo) {
-    const label = 'victor@dev:~$';
-    appendLine(`${label} ${trimmed}`, 'prompt');
-    state.history.unshift(trimmed);
-    state.historyIndex = -1;
-  }
-
-  cancelTimers();
-
-  const parts   = trimmed.toLowerCase().split(/\s+/);
-  const cmd     = parts[0];
-  const args    = parts.slice(1);
-
-  if (cmd === 'clear') { COMMANDS.clear(); return; }
-
-  const handler = COMMANDS[cmd];
-  const lines   = handler
-    ? handler(args)
-    : [
-        { type: 'error', text: `  command not found: ${cmd}` },
-        { type: 'dim',   text: "  type 'help' for available commands." },
+      if (a === 'projects' || a === '~/projects') return [
+        { t:'default', s:'' },
+        { t:'mid',     s:'  projects/ — 5 entries' },
+        { t:'default', s:'' },
+        { t:'success', s:'  dislogos-web       [live]  → dislogosgt.com' },
+        { t:'success', s:'  imprenta-network   [live]  → private repo' },
+        { t:'success', s:'  victorweb          [live]  → github.com/Victordeleon11/VictorWeb' },
+        { t:'dim',     s:'  hustlelook         [soon]' },
+        { t:'dim',     s:'  proball            [——]' },
+        { t:'default', s:'' },
       ];
+      return [{ t:'error', s:`  ls: ${args[0]}: no such directory` }];
+    },
+    clear: () => {
+      timers.forEach(clearTimeout);
+      timers.length = 0;
+      out.innerHTML = '';
+      return null;
+    },
+  };
 
-  if (!lines || !lines.length) { scrollBottom(); return; }
+  CMDS.about = CMDS.whoami;
 
-  printLines(lines);
-}
-
-/* ── Render ── */
-function printLines(lines) {
-  const delay = noMotion ? 0 : 20;
-
-  if (!delay) {
-    lines.forEach(renderLine);
-    scrollBottom();
-    return;
+  function line(text, type = 'default') {
+    const d = document.createElement('div');
+    d.className = `term-line term-line--${type}`;
+    d.textContent = text;
+    out.appendChild(d);
+    out.scrollTop = out.scrollHeight;
   }
 
-  let t = 0;
-  lines.forEach((line, i) => {
-    const id = setTimeout(() => {
-      renderLine(line);
-      if (i === lines.length - 1) scrollBottom();
-      else if (i % 3 === 2) scrollBottom();
-    }, t);
-    state.timers.push(id);
-    t += delay;
-  });
-}
-
-function renderLine(line) {
-  const div = document.createElement('div');
-  div.className = `line line--${line.type || 'default'}`;
-
-  if (line.type === 'stats' && line.stats) {
-    const row = document.createElement('div');
-    row.className = 'stats-row';
-    line.stats.forEach(s => {
-      const box = document.createElement('div');
-      box.className = 'stat-box';
-      box.innerHTML = `<span class="stat-num">${s.num}</span><span class="stat-label">${s.label}</span>`;
-      row.appendChild(box);
+  function print(lines) {
+    if (!lines) return;
+    const delay = noMotion ? 0 : 16;
+    let t = 0;
+    lines.forEach((l, i) => {
+      const id = setTimeout(() => {
+        line(l.s, l.t);
+        if (i === lines.length - 1) out.scrollTop = out.scrollHeight;
+      }, t);
+      timers.push(id);
+      t += delay;
     });
-    div.appendChild(row);
-    output.appendChild(div);
-    return;
   }
 
-  if (line.type === 'links' && line.links) {
-    div.className = 'line line--default';
-    if (line.text) div.appendChild(document.createTextNode(line.text));
-    line.links.forEach((lk, i) => {
-      if (i > 0) div.appendChild(document.createTextNode('  '));
-      const span = makeTabLink(lk.label, lk.tab, lk.cmd);
-      div.appendChild(span);
-    });
-    output.appendChild(div);
-    return;
+  function run(raw) {
+    const cmd = raw.trim();
+    if (!cmd) return;
+    line(`victor@dev:~$ ${cmd}`, 'prompt');
+    hist.unshift(cmd);
+    hi = -1;
+    const parts = cmd.toLowerCase().split(/\s+/);
+    const fn = CMDS[parts[0]];
+    if (parts[0] === 'clear') { CMDS.clear(); return; }
+    print(fn ? fn(parts.slice(1)) : [
+      { t:'error', s:`  command not found: ${parts[0]}` },
+      { t:'dim',   s:"  type 'help' for available commands." },
+    ]);
   }
 
-  if (line.type === 'link' && line.href) {
-    div.className = 'line line--default';
-    if (line.text) div.appendChild(document.createTextNode(line.text));
-    const a = document.createElement('a');
-    a.className = 'ext-link';
-    a.href = line.href;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = line.label || line.href;
-    div.appendChild(a);
-    output.appendChild(div);
-    return;
+  function moveCursor(val) {
+    const g = document.createElement('span');
+    g.style.cssText = 'position:fixed;visibility:hidden;white-space:pre;font:13px "JetBrains Mono",monospace;';
+    g.textContent = val;
+    document.body.appendChild(g);
+    cursor.style.transform = `translateX(${g.offsetWidth}px)`;
+    document.body.removeChild(g);
   }
 
-  if (line.type === 'project-start') {
-    div.className = 'line project-card project-card--start';
-    div.appendChild(document.createTextNode(line.text || ''));
-    if (line.badge) {
-      const b  = document.createElement('span');
-      const cl = line.badge === 'live' ? 'badge-live' : line.badge === 'wip' ? 'badge-wip' : line.badge === 'soon' ? 'badge-wip' : 'badge-dim';
-      b.className = cl;
-      const labels = { live: '[live]', wip: '[wip]', soon: '[coming soon]', dim: '[——]' };
-      b.textContent = labels[line.badge] || line.badge;
-      div.appendChild(b);
-    }
-    output.appendChild(div);
-    return;
-  }
+  print([
+    { t:'default', s:'' },
+    { t:'accent',  s:'  victor@dev — v2.0' },
+    { t:'dim',     s:"  type 'help' to see commands." },
+    { t:'default', s:'' },
+  ]);
 
-  if (line.type === 'project-end') {
-    div.className = 'line project-card project-card--end';
-    output.appendChild(div);
-    return;
-  }
-
-  if (line.type === 'project-body' || line.type === 'project-dim') {
-    div.className = `line project-card ${line.type === 'project-dim' ? 'line--dim' : 'line--default'}`;
-    div.textContent = line.text || '';
-    output.appendChild(div);
-    return;
-  }
-
-  if (line.type === 'project-link') {
-    div.className = 'line project-card line--default';
-    if (line.text) div.appendChild(document.createTextNode(line.text));
-    const a = document.createElement('a');
-    a.className = 'ext-link';
-    a.href = line.href;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = line.label || line.href;
-    div.appendChild(a);
-    output.appendChild(div);
-    return;
-  }
-
-  if (line.badge) {
-    div.appendChild(document.createTextNode(line.text || ''));
-    const b  = document.createElement('span');
-    const cl = line.badge === 'live' ? 'badge-live' : line.badge === 'wip' ? 'badge-wip' : 'badge-dim';
-    b.className = cl;
-    const labels = { live: '[live]', wip: '[wip]', soon: '[coming soon]', dim: '[——]' };
-    b.textContent = labels[line.badge] || line.badge;
-    div.appendChild(b);
-    output.appendChild(div);
-    return;
-  }
-
-  div.textContent = line.text || '';
-  output.appendChild(div);
-}
-
-function makeTabLink(label, tab, cmd) {
-  const span = document.createElement('span');
-  span.className = 'cmd-link';
-  span.textContent = label;
-  span.tabIndex = 0;
-  span.setAttribute('role', 'button');
-  span.addEventListener('click', () => { activateTab(tab); runSilent(cmd); focusInput(); });
-  span.addEventListener('keydown', e => { if (e.key === 'Enter') { activateTab(tab); runSilent(cmd); focusInput(); } });
-  return span;
-}
-
-function appendLine(text, type = 'default') {
-  renderLine({ type, text });
-}
-
-function scrollBottom() {
-  output.scrollTop = output.scrollHeight;
-}
-
-function cancelTimers() {
-  state.timers.forEach(clearTimeout);
-  state.timers = [];
-}
-
-function focusInput() {
-  inputEl.focus();
-}
-
-/* run a command without echoing it (for tab clicks / auto-load) */
-function runSilent(cmd) {
-  cancelTimers();
-  output.innerHTML = '';
-  execute(cmd, false);
-}
-
-/* ── Tabs ── */
-function activateTab(tabName) {
-  state.activeTab = tabName;
-  document.querySelectorAll('.tab').forEach(t => {
-    t.classList.toggle('tab--active', t.dataset.tab === tabName);
-  });
-}
-
-function setupTabs() {
-  document.querySelectorAll('.tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const tab = btn.dataset.tab;
-      activateTab(tab);
-      runSilent(TAB_CMD[tab]);
-      focusInput();
-    });
-  });
-}
-
-/* ── Input ── */
-function setupInput() {
-  inputEl.addEventListener('keydown', e => {
+  input.addEventListener('keydown', e => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      const val = inputEl.value.trim();
-      inputEl.value = '';
+      const v = input.value.trim();
+      input.value = '';
       moveCursor('');
-      if (val) {
-        // detect which tab the command maps to
-        const mapped = Object.entries(TAB_CMD).find(([, cmd]) => cmd === val || val === cmd.split(' ')[0]);
-        if (mapped) activateTab(mapped[0]);
-        execute(val, true);
-      }
+      if (v) run(v);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      if (state.historyIndex < state.history.length - 1) {
-        state.historyIndex++;
-        inputEl.value = state.history[state.historyIndex] || '';
-        moveCursor(inputEl.value);
-      }
+      if (hi < hist.length - 1) { hi++; input.value = hist[hi] || ''; moveCursor(input.value); }
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      if (state.historyIndex > 0) {
-        state.historyIndex--;
-        inputEl.value = state.history[state.historyIndex] || '';
-      } else {
-        state.historyIndex = -1;
-        inputEl.value = '';
-      }
-      moveCursor(inputEl.value);
+      if (hi > 0) { hi--; input.value = hist[hi] || ''; }
+      else { hi = -1; input.value = ''; }
+      moveCursor(input.value);
     } else if (e.key === 'Tab') {
       e.preventDefault();
-      tabComplete();
+      const v = input.value;
+      const opts = [...Object.keys(CMDS), 'ls projects/', 'ls ~'];
+      const match = opts.find(o => o !== v && o.startsWith(v));
+      if (match) { input.value = match; moveCursor(match); }
     }
   });
 
-  inputEl.addEventListener('input', () => moveCursor(inputEl.value));
-}
-
-function moveCursor(val) {
-  const ghost = document.createElement('span');
-  ghost.style.cssText = 'position:fixed;visibility:hidden;white-space:pre;font:14px "JetBrains Mono",monospace;';
-  ghost.textContent = val;
-  document.body.appendChild(ghost);
-  cursorEl.style.transform = `translateX(${ghost.offsetWidth}px)`;
-  document.body.removeChild(ghost);
-}
-
-function tabComplete() {
-  const val = inputEl.value;
-  if (!val) return;
-  const candidates = [
-    ...Object.keys(COMMANDS),
-    'ls projects/', 'cat about.md', 'cat contact.md', 'cv',
-  ];
-  const last  = val.split(' ').pop();
-  const match = candidates.find(c => c !== val && c.startsWith(last));
-  if (match) {
-    const parts = val.split(' ');
-    parts[parts.length - 1] = match;
-    inputEl.value = parts.join(' ');
-    moveCursor(inputEl.value);
-  }
-}
-
-/* click anywhere → focus input */
-function setupClickFocus() {
-  document.getElementById('terminal').addEventListener('click', e => {
-    if (!e.target.closest('a') && !e.target.closest('.cmd-link') && !e.target.closest('.tab')) {
-      focusInput();
-    }
-  });
+  input.addEventListener('input', () => moveCursor(input.value));
+  document.getElementById('term-body')?.addEventListener('click', () => input.focus());
 }
 
 /* ── Init ── */
 document.addEventListener('DOMContentLoaded', () => {
-  output   = document.getElementById('output');
-  inputEl  = document.getElementById('cmd-input');
-  promptEl = document.getElementById('prompt');
-  cursorEl = document.getElementById('cursor');
-  titleEl  = document.getElementById('title');
+  // enable drag on all windows
+  document.querySelectorAll('.window').forEach(enableDrag);
 
-  setupTabs();
-  setupInput();
-  setupClickFocus();
+  // position windows
+  positionWindows();
 
-  // show home immediately on load
-  runSilent('home');
-  focusInput();
+  // dot controls
+  document.querySelectorAll('.dot').forEach(dot => {
+    dot.addEventListener('click', e => {
+      e.stopPropagation();
+      const { action, win } = dot.dataset;
+      if (action === 'close')      WM.hide(win);
+      if (action === 'minimize')   WM.minimize(win);
+      if (action === 'fullscreen') WM.fullscreen(win);
+    });
+  });
+
+  // dock — click to open/focus
+  document.querySelectorAll('.dock-btn').forEach(btn => {
+    btn.addEventListener('click', () => WM.toggle(btn.dataset.win));
+  });
+
+  // clicking window brings it to front
+  document.querySelectorAll('.window').forEach(win => {
+    win.addEventListener('mousedown', () => WM.focus(win.id.replace('win-', '')));
+  });
+
+  // clock
+  clock();
+  setInterval(clock, 15000);
+
+  // open about + projects on load
+  setTimeout(() => {
+    WM.show('about');
+    setTimeout(() => WM.show('projects'), 180);
+  }, 350);
 });

@@ -1,63 +1,272 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Victor de León — full-stack developer. Guatemala." />
-    <title>victor@dev: ~</title>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Victor de León — full-stack developer. Guatemala." />
+  <title>victor@dev — portfolio</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <main class="terminal" id="terminal">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
 
-      <!-- window chrome -->
-      <header class="chrome" aria-hidden="true">
-        <div class="dots">
-          <span class="dot dot--red"></span>
-          <span class="dot dot--yellow"></span>
-          <span class="dot dot--green"></span>
+  <!-- top bar -->
+  <header class="topbar">
+    <span class="topbar__name">victor@dev</span>
+    <span class="topbar__clock" id="clock"></span>
+  </header>
+
+  <!-- desktop -->
+  <main class="desktop" id="desktop">
+    <p class="desktop-hint" id="desktop-hint">click to open · drag to move</p>
+
+    <!-- ══ WINDOW: ABOUT ══ -->
+    <div class="window" id="win-about" style="width:520px;height:530px">
+      <div class="window__chrome">
+        <div class="window__dots">
+          <button class="dot dot--red"    data-action="close"      data-win="about" aria-label="Close"></button>
+          <button class="dot dot--yellow" data-action="minimize"   data-win="about" aria-label="Minimize"></button>
+          <button class="dot dot--green"  data-action="fullscreen" data-win="about" aria-label="Fullscreen"></button>
         </div>
-        <div class="title" id="title">victor@dev: ~</div>
-        <div class="chrome-spacer"></div>
-      </header>
-
-      <!-- tab bar -->
-      <nav class="tabs" id="tabs" aria-label="Navigation">
-        <button class="tab tab--active" data-tab="home">home</button>
-        <button class="tab" data-tab="about">about</button>
-        <button class="tab" data-tab="projects">projects</button>
-        <button class="tab" data-tab="contact">contact</button>
-      </nav>
-
-      <!-- output -->
-      <section class="output" id="output" role="log" aria-live="polite" aria-label="Terminal output"></section>
-
-      <!-- input -->
-      <div class="input-line" id="input-line">
-        <span class="prompt" id="prompt">victor@dev:~$</span>
-        <span class="input-wrap">
-          <input
-            type="text"
-            id="cmd-input"
-            class="cmd-input"
-            placeholder="type a command or try 'help'"
-            spellcheck="false"
-            autocapitalize="off"
-            autocorrect="off"
-            autocomplete="off"
-            aria-label="Terminal command input"
-          />
-          <span class="cursor" id="cursor">█</span>
-        </span>
+        <span class="window__title">about.app</span>
+        <div class="window__spacer"></div>
       </div>
+      <div class="window__body">
+        <div class="about-header">
+          <div class="avatar">VL</div>
+          <div>
+            <h2>Victor de León</h2>
+            <p class="about-sub">Full-Stack Developer · Guatemala, GT</p>
+            <span class="status">● available for freelance</span>
+          </div>
+        </div>
+        <p class="about-bio">3+ years building full-stack web applications. I care about clean code, real architecture, and products that actually work in production.</p>
 
-    </main>
+        <div class="sec-label">experience</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="tl-date">Jan 2025 – now</span>
+            <div><strong>BSCI · Proyecto Draco</strong><p>Internal reporting systems for Banco G&T Continental</p></div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">Dec 2022 – Jun 2024</span>
+            <div><strong>Dislogos</strong><p>Full-stack platform: FastAPI, JWT, PDF generation, emails</p></div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">Jan 2022 – Nov 2022</span>
+            <div><strong>Just Marketing</strong><p>Client websites, inbound marketing strategy</p></div>
+          </div>
+        </div>
 
-    <script src="main.js" defer></script>
-  </body>
+        <div class="sec-label">stack</div>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span>
+          <span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">React</span>
+          <span class="tag">Next.js</span><span class="tag">Tailwind</span><span class="tag">Supabase</span>
+          <span class="tag">Railway</span><span class="tag">n8n</span>
+        </div>
+
+        <div class="sec-label">education</div>
+        <p class="edu-text">Universidad Mariano Gálvez — Systems Engineering, 7th semester (2021–present)</p>
+      </div>
+    </div>
+
+    <!-- ══ WINDOW: PROJECTS ══ -->
+    <div class="window" id="win-projects" style="width:640px;height:510px">
+      <div class="window__chrome">
+        <div class="window__dots">
+          <button class="dot dot--red"    data-action="close"      data-win="projects" aria-label="Close"></button>
+          <button class="dot dot--yellow" data-action="minimize"   data-win="projects" aria-label="Minimize"></button>
+          <button class="dot dot--green"  data-action="fullscreen" data-win="projects" aria-label="Fullscreen"></button>
+        </div>
+        <span class="window__title">projects.app</span>
+        <div class="window__spacer"></div>
+      </div>
+      <div class="window__body">
+        <div class="projects-grid">
+          <div class="pcard">
+            <div class="pcard__top">
+              <span class="pcard__name">dislogos-web</span>
+              <span class="pbadge pbadge--live">live</span>
+            </div>
+            <p class="pcard__desc">Full-stack platform for a lithographic printing company. JWT auth, dynamic pricing, PDF quotes, email notifications.</p>
+            <div class="pcard__stack">python · fastapi · sqlalchemy · sqlite · vanilla js</div>
+            <a class="pcard__link" href="https://dislogosgt.com" target="_blank" rel="noopener">→ dislogosgt.com</a>
+          </div>
+
+          <div class="pcard">
+            <div class="pcard__top">
+              <span class="pcard__name">imprenta-network</span>
+              <span class="pbadge pbadge--live">live</span>
+            </div>
+            <p class="pcard__desc">Web app for a printing network. SSR, Supabase auth, dark mode, modern component architecture.</p>
+            <div class="pcard__stack">next.js 16 · react 19 · typescript · supabase · tailwind v4</div>
+            <span class="pcard__link pcard__link--dim">→ private repo</span>
+          </div>
+
+          <div class="pcard">
+            <div class="pcard__top">
+              <span class="pcard__name">victorweb</span>
+              <span class="pbadge pbadge--live">live</span>
+            </div>
+            <p class="pcard__desc">This portfolio — OS-style interactive interface. Zero dependencies, fully vanilla.</p>
+            <div class="pcard__stack">html · css · vanilla js — zero dependencies</div>
+            <a class="pcard__link" href="https://github.com/Victordeleon11/VictorWeb" target="_blank" rel="noopener">→ github.com/Victordeleon11/VictorWeb</a>
+          </div>
+
+          <div class="pcard">
+            <div class="pcard__top">
+              <span class="pcard__name">hustlelook</span>
+              <span class="pbadge pbadge--soon">soon</span>
+            </div>
+            <p class="pcard__desc">Brutalist streetwear brand landing page. Custom cursor, parallax, entrance animations.</p>
+            <div class="pcard__stack">html · css · vanilla js — zero dependencies</div>
+            <span class="pcard__link pcard__link--dim">→ coming soon</span>
+          </div>
+
+          <div class="pcard pcard--full">
+            <div class="pcard__top">
+              <span class="pcard__name">proball</span>
+              <span class="pbadge pbadge--dim">concept</span>
+            </div>
+            <p class="pcard__desc">Visual proposal for a sports brand landing page. Two palette variants for client presentation.</p>
+            <div class="pcard__stack">html · css</div>
+            <span class="pcard__link pcard__link--dim">→ concept only</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ WINDOW: CONTACT ══ -->
+    <div class="window" id="win-contact" style="width:400px;height:380px">
+      <div class="window__chrome">
+        <div class="window__dots">
+          <button class="dot dot--red"    data-action="close"      data-win="contact" aria-label="Close"></button>
+          <button class="dot dot--yellow" data-action="minimize"   data-win="contact" aria-label="Minimize"></button>
+          <button class="dot dot--green"  data-action="fullscreen" data-win="contact" aria-label="Fullscreen"></button>
+        </div>
+        <span class="window__title">contact.app</span>
+        <div class="window__spacer"></div>
+      </div>
+      <div class="window__body">
+        <span class="status status--block">● available for freelance</span>
+        <div class="contact-list">
+          <a class="contact-row" href="mailto:deleonvictorjose06@gmail.com">
+            <div class="contact-icon">✉</div>
+            <div><span class="contact-label">email</span><span class="contact-val">deleonvictorjose06@gmail.com</span></div>
+          </a>
+          <a class="contact-row" href="https://www.linkedin.com/in/victordeleon16/" target="_blank" rel="noopener">
+            <div class="contact-icon">in</div>
+            <div><span class="contact-label">linkedin</span><span class="contact-val">linkedin.com/in/victordeleon16</span></div>
+          </a>
+          <a class="contact-row" href="https://github.com/Victordeleon11" target="_blank" rel="noopener">
+            <div class="contact-icon">⌥</div>
+            <div><span class="contact-label">github</span><span class="contact-val">github.com/Victordeleon11</span></div>
+          </a>
+          <div class="contact-row">
+            <div class="contact-icon">◉</div>
+            <div><span class="contact-label">location</span><span class="contact-val">Guatemala City, GT</span></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">✆</div>
+            <div><span class="contact-label">phone</span><span class="contact-val">+502 4635-3800</span></div>
+          </div>
+        </div>
+        <p class="reply-note">reply within 24h.</p>
+      </div>
+    </div>
+
+    <!-- ══ WINDOW: TERMINAL ══ -->
+    <div class="window" id="win-terminal" style="width:540px;height:400px">
+      <div class="window__chrome">
+        <div class="window__dots">
+          <button class="dot dot--red"    data-action="close"      data-win="terminal" aria-label="Close"></button>
+          <button class="dot dot--yellow" data-action="minimize"   data-win="terminal" aria-label="Minimize"></button>
+          <button class="dot dot--green"  data-action="fullscreen" data-win="terminal" aria-label="Fullscreen"></button>
+        </div>
+        <span class="window__title">terminal</span>
+        <div class="window__spacer"></div>
+      </div>
+      <div class="window__body window__body--term" id="term-body">
+        <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
+        <div class="term-row">
+          <span class="term-prompt">victor@dev:~$</span>
+          <div class="term-wrap">
+            <input type="text" id="term-in" class="term-in"
+              placeholder="type 'help'"
+              spellcheck="false" autocapitalize="off"
+              autocorrect="off" autocomplete="off"
+              aria-label="Terminal input" />
+            <span class="term-cur" id="term-cur">█</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ WINDOW: CV ══ -->
+    <div class="window" id="win-cv" style="width:360px;height:260px">
+      <div class="window__chrome">
+        <div class="window__dots">
+          <button class="dot dot--red"    data-action="close"      data-win="cv" aria-label="Close"></button>
+          <button class="dot dot--yellow" data-action="minimize"   data-win="cv" aria-label="Minimize"></button>
+          <button class="dot dot--green"  data-action="fullscreen" data-win="cv" aria-label="Fullscreen"></button>
+        </div>
+        <span class="window__title">curriculum vitae</span>
+        <div class="window__spacer"></div>
+      </div>
+      <div class="window__body window__body--cv">
+        <div class="cv-icon">📄</div>
+        <h3>Victor de León — CV</h3>
+        <p>Full-Stack Developer · Guatemala</p>
+        <div class="cv-actions">
+          <a class="cv-btn cv-btn--primary" href="./cv.html" target="_blank" rel="noopener">Open CV</a>
+          <a class="cv-btn cv-btn--ghost" href="./cv.html" download="Victor-de-Leon-CV">Download</a>
+        </div>
+        <p class="cv-note">Updated April 2026</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- dock -->
+  <nav class="dock" aria-label="Application dock">
+    <button class="dock-btn" data-win="about" aria-label="About">
+      <div class="dock-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </div>
+      <span>About</span>
+    </button>
+    <button class="dock-btn" data-win="projects" aria-label="Projects">
+      <div class="dock-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>
+      </div>
+      <span>Projects</span>
+    </button>
+    <div class="dock-sep"></div>
+    <button class="dock-btn" data-win="contact" aria-label="Contact">
+      <div class="dock-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
+      <span>Contact</span>
+    </button>
+    <button class="dock-btn" data-win="terminal" aria-label="Terminal">
+      <div class="dock-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      </div>
+      <span>Terminal</span>
+    </button>
+    <button class="dock-btn" data-win="cv" aria-label="CV">
+      <div class="dock-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      </div>
+      <span>CV</span>
+    </button>
+  </nav>
+
+  <script src="main.js" defer></script>
+</body>
 </html>

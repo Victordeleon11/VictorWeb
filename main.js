@@ -73,13 +73,13 @@ function getAbout() {
     { type: 'separator', text: '  ── experience ──────────────────────────────────────' },
     { type: 'default', text: '' },
     { type: 'accent',  text: '  BSCI · Proyecto Draco                  Jan 2025 – now' },
-    { type: 'default', text: '  Banco G&T Continental · reportería y sistemas internos' },
+    { type: 'default', text: '  Banco G&T Continental · internal reporting and systems' },
     { type: 'default', text: '' },
-    { type: 'accent',  text: '  Dislogos — Dev + Soporte               Dec 2022 – Jun 2024' },
-    { type: 'default', text: '  plataforma full-stack: FastAPI, JWT, PDF, emails' },
+    { type: 'accent',  text: '  Dislogos — Dev + Support               Dec 2022 – Jun 2024' },
+    { type: 'default', text: '  full-stack platform: FastAPI, JWT, PDF generation, emails' },
     { type: 'default', text: '' },
     { type: 'accent',  text: '  Just Marketing — Dev + Community Mgr   Jan 2022 – Nov 2022' },
-    { type: 'default', text: '  sitios para clientes, estrategia de inbound marketing' },
+    { type: 'default', text: '  client websites, inbound marketing strategy' },
     { type: 'default', text: '' },
     { type: 'separator', text: '  ── stack ───────────────────────────────────────────' },
     { type: 'default', text: '' },
@@ -87,12 +87,12 @@ function getAbout() {
     { type: 'default', text: '  frontend    react  next.js  tailwind  shadcn/ui' },
     { type: 'default', text: '  backend     fastapi  sqlalchemy  jwt  rest apis' },
     { type: 'default', text: '  databases   sqlite  supabase (postgresql)' },
-    { type: 'default', text: '  tools       git  github  postman  vscode' },
+    { type: 'default', text: '  tools       git  railway  n8n  lazyvim' },
     { type: 'default', text: '' },
     { type: 'separator', text: '  ── education ────────────────────────────────────────' },
     { type: 'default', text: '' },
-    { type: 'default', text: '  Universidad Mariano Gálvez — Ing. Sistemas  2021–now' },
-    { type: 'default', text: '  7mo semestre en curso.' },
+    { type: 'default', text: '  Universidad Mariano Gálvez — Systems Engineering  2021–now' },
+    { type: 'default', text: '  7th semester in progress.' },
     { type: 'default', text: '' },
   ];
 }
@@ -100,7 +100,7 @@ function getAbout() {
 function getProjects() {
   return [
     { type: 'default', text: '' },
-    { type: 'mid',  text: '  projects/  — 4 entries' },
+    { type: 'mid',  text: '  projects/  — 5 entries' },
     { type: 'default', text: '' },
 
     { type: 'separator', text: '  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' },
@@ -128,6 +128,15 @@ function getProjects() {
     { type: 'dim',    text: '  html · css · vanilla js — zero dependencies' },
     { type: 'default', text: '  custom cursor · entrance animations · parallax · brutalist typo' },
     { type: 'dim',    text: '  → [coming soon]' },
+    { type: 'default', text: '' },
+
+    { type: 'separator', text: '  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' },
+    { type: 'default', text: '  victorweb', badge: 'live' },
+    { type: 'separator', text: '  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' },
+    { type: 'default', text: '  this portfolio — terminal-style personal site.' },
+    { type: 'dim',    text: '  html · css · vanilla js — zero dependencies' },
+    { type: 'default', text: '  tab navigation · typewriter · ascii art · grain effect' },
+    { type: 'link',   text: '  → ', href: 'https://github.com/Victordeleon11/VictorWeb', label: 'github.com/Victordeleon11/VictorWeb' },
     { type: 'default', text: '' },
 
     { type: 'separator', text: '  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' },

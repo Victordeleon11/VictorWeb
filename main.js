@@ -19,7 +19,7 @@ const WM = {
     this.open.add(id);
     this.setDock(id, true);
     document.getElementById('desktop-hint')?.classList.add('hidden');
-    if (id === 'terminal') { termInit(); setTimeout(() => document.getElementById('term-in')?.focus(), 50); }
+    if (id === 'terminal') { termInit(); setTimeout(() => document.getElementById('term-in')?.focus(), 120); }
     this.restorePosition(id, win);
   },
 
@@ -72,7 +72,7 @@ const WM = {
     document.querySelectorAll('.window').forEach(w => w.classList.remove('focused'));
     const win = document.getElementById(`win-${id}`);
     if (win) { win.style.zIndex = ++this.z; win.classList.add('focused'); }
-    if (id === 'terminal') setTimeout(() => document.getElementById('term-in')?.focus(), 50);
+    if (id === 'terminal') setTimeout(() => document.getElementById('term-in')?.focus(), 120);
   },
 
   setDock(id, active) {
@@ -420,7 +420,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // dock — click to open/focus
   document.querySelectorAll('.dock-btn').forEach(btn => {
-    btn.addEventListener('click', () => WM.toggle(btn.dataset.win));
+    btn.addEventListener('click', () => {
+      WM.toggle(btn.dataset.win);
+      btn.blur();
+    });
   });
 
   // clicking window brings it to front
